@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #panel-color{
+            height: 200px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Evento OnChange</h1>
+    <label for="">Seleccionar color</label>
+    <select onchange="cambiacolor()" name="" id="lista-colores">
+        <option value="azul">Azul</option>
+        <option value="rojo">Rojo</option>
+        <option value="amarillo">Amarillo</option>
+    </select>
+    <label for="nombre">Nombre:</label>
+    <input type="text" onblur="cambiaMayus()" name="nombre" id="nombre">
+    <label for="Apellido">Apellido:</label>
+    <input type="text" onblur="cambiaMayusApe()" name="Apellido" id="Apellido">
+    <div id="panel-color"></div>
+    <script>
+        function cambiaMayus(){
+            let nombre=document.getElementById("nombre").value;
+            nombreMayus = nombre.toUpperCase();
+            document.getElementById("nombre").value = nombreMayus;
+        }
+        function cambiaMayusApe(){
+            let Apellido=document.getElementById("Apellido").value;
+            ApellidoMayus = Apellido.toUpperCase();
+            document.getElementById("Apellido").value = ApellidoMayus;
+        }
+        function cambiacolor(){
+            //en la variable panel meto el objeto con el div "panel-color"
+            let panel = document.getElementById("panel-color");
+            //en la variable colorsSeleccionado meto el valor actual del select "lista-colores"
+            let colorSelectionado = document.getElementById("lista-colores").value;
+            if (colorSelectionado=="azul"){
+                //Actualizo el color del panel con el color seleccionado 
+                document.getElementById("panel-color").style.backgroundColor = "blue";
+            }
+            if (colorSelectionado=="rojo"){
+                //Actualizo el color del panel con el color seleccionado 
+                document.getElementById("panel-color").style.backgroundColor = "red";
+            }
+            if (colorSelectionado=="amarillo"){
+                //Actualizo el color del panel con el color seleccionado 
+                document.getElementById("panel-color").style.backgroundColor = "yellow";
+            }
+        }
+    </script>
+</body>
+</html>
